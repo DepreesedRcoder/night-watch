@@ -271,6 +271,11 @@ def evaluate_ruleset(compiled_ruleset: dict, event: dict, computed_facts: dict) 
 
     reason_codes: list[str] = []
     for then in matched_thens:
+        d = then.get("decision", "APPROVE")
+        if d not in _DECISION_RANK:
+            d = "APPROVE"
+        if d != decision:
+            continue  # only reasons from rules whose decision won
         r = then.get("reason", "NONE")
         if r not in reason_codes:
             reason_codes.append(r)

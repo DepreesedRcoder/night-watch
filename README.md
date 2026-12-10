@@ -93,6 +93,9 @@ python test_all_dimensions.py --url http://127.0.0.1:8000
 Points the spec PDFs leave open:
 
 - When several rules match, the strongest decision wins: DECLINE > HOLD > APPROVE.
+- `reason_codes` only holds reasons from matched rules whose decision equals the winning
+  decision (organizer clarification); `matched_rules` still lists every matched rule.
+- A duplicate delivery has the same `session_id`, `seq` and payload; only `received_at` may differ.
 - `reason_codes` are de-duplicated, and `NONE` is dropped when a real reason is present.
 - A rule concept with no matching fact compiles to an `unknown.*` fact. It counts as missing:
   comparisons on it are false and `is_missing` is true.
