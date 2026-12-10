@@ -4,7 +4,30 @@ HTTP server for the Byte City AI Hackathon "Night Watch" challenge. It receives 
 events per session, compiles plain-English fraud rules into a JSON rule tree with an LLM, and returns
 an APPROVE / HOLD / DECLINE decision for every money event.
 
-## Run
+## Tech stack
+
+- **Language:** Python 3.12
+- **Web framework:** FastAPI, served by uvicorn (single worker)
+- **Rule compiler LLM:** Google Gemini through the `google-genai` SDK (OpenAI optional)
+- **Storage:** in-memory, per session (no database)
+- **Deployment:** Docker (`Dockerfile`), or any host that runs the `Procfile` command
+
+## AI tools used
+
+- **Claude Code (Anthropic, Claude Opus model):** used to write, test and debug the code. That
+  covers the server, rule compiler, rule evaluator, features, ledger and the test suites.
+- **Google Gemini (`gemini-3.5-flash` with backup models):** used at runtime, inside the API.
+  It translates each plain-English fraud rule into a JSON rule tree. The tree is then checked
+  against a strict schema and evaluated by plain Python code. The LLM never makes the
+  approve / hold / decline decision itself.
+
+## Deploy
+
+Build from the `Dockerfile`, or start with the `Procfile` command. Set `GEMINI_API_KEY` in the host's
+environment / secret settings. The host must give the app a public HTTPS URL. Check it with
+`GET /health`.
+
+## Run locally
 
 ```powershell
 pip install -r requirements.txt
