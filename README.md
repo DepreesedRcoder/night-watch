@@ -21,6 +21,15 @@ an APPROVE / HOLD / DECLINE decision for every money event.
   against a strict schema and evaluated by plain Python code. The LLM never makes the
   approve / hold / decline decision itself.
 
+## Credits (open-source libraries and services)
+
+- [FastAPI](https://fastapi.tiangolo.com/) (MIT): web framework.
+- [Uvicorn](https://www.uvicorn.org/) (BSD-3-Clause): ASGI server.
+- [google-genai](https://github.com/googleapis/python-genai) (Apache-2.0): Google Gemini SDK.
+- [Google Gemini API](https://ai.google.dev/): LLM that translates the rule text.
+- [Railway](https://railway.com/): hosting.
+- Python standard library (asyncio, json, datetime, re).
+
 ## Deploy
 
 Build from the `Dockerfile`, or start with the `Procfile` command. Set `GEMINI_API_KEY` in the host's
