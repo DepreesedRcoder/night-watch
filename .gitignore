@@ -1,0 +1,20 @@
+# Secrets: the Gemini/OpenAI key must only ever live in an environment variable
+.env
+.env.*
+*.key
+secrets*
+credentials*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Logs and editor files
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
