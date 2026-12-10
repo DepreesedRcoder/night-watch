@@ -4,5 +4,5 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 COPY . .
-# Hosting platforms pass the port in $PORT. One worker: all session state lives in memory.
-CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1"]
+# main.py reads $PORT (default 8000) and runs uvicorn with one worker: all session state lives in memory.
+CMD ["python", "main.py"]
